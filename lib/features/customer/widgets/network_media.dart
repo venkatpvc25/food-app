@@ -47,10 +47,12 @@ class _RoundedNetworkImage extends StatelessWidget {
   }
 
   Widget _fallback() {
-    final iconSize = ((width.isFinite ? width : height) * 0.34).clamp(
-      24.0,
-      72.0,
-    );
+    final baseSize = width.isFinite
+        ? width
+        : height.isFinite
+        ? height
+        : 160.0;
+    final iconSize = (baseSize * 0.34).clamp(24.0, 72.0);
     return Center(
       child: Icon(icon, color: Colors.white, size: iconSize),
     );

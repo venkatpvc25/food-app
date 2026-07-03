@@ -35,7 +35,12 @@ class MenuScreen extends StatelessWidget {
                     context.read<RestaurantDetailCubit>().load(restaurantId),
               );
             }
+            final selectedCategoryId = state.selectedCategoryId ?? '';
+            final menuChildCount = state.menuItems.isEmpty
+                ? 0
+                : state.menuItems.length * 2 - 1;
             return CustomScrollView(
+              key: PageStorageKey<String>('restaurant-menu-$restaurantId'),
               slivers: [
                 SliverToBoxAdapter(
                   child: Padding(
@@ -95,9 +100,7 @@ class MenuScreen extends StatelessWidget {
                           padding: const EdgeInsets.only(right: 8),
                           child: ChoiceChip(
                             label: const Text('All'),
-                            selected:
-                                state.selectedCategoryId == null ||
-                                state.selectedCategoryId!.isEmpty,
+                            selected: selectedCategoryId.isEmpty,
                             onSelected: (_) => context
                                 .read<RestaurantDetailCubit>()
                                 .load(restaurantId),
@@ -108,7 +111,7 @@ class MenuScreen extends StatelessWidget {
                             padding: const EdgeInsets.only(right: 8),
                             child: ChoiceChip(
                               label: Text(category.name),
-                              selected: state.selectedCategoryId == category.id,
+                              selected: selectedCategoryId == category.id,
                               onSelected: (_) => context
                                   .read<RestaurantDetailCubit>()
                                   .load(restaurantId, categoryId: category.id),
@@ -142,7 +145,7 @@ class MenuScreen extends StatelessWidget {
                               ? () => _addMenuItem(context, item)
                               : null,
                         );
-                      }, childCount: state.menuItems.length * 2 - 1),
+                      }, childCount: menuChildCount),
                     ),
                   ),
               ],

@@ -48,12 +48,24 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   @override
   Widget build(BuildContext context) {
     final repository = context.read<CustomerRepository>();
+    CustomerCouponsCubit? customerCouponsCubit;
+    try {
+      customerCouponsCubit = context.read<CustomerCouponsCubit>();
+    } catch (_) {
+      customerCouponsCubit = null;
+    }
     final providers = <BlocProvider>[
       if (widget.cartCubit != null)
         BlocProvider<CartCubit>.value(value: widget.cartCubit!)
       else
         BlocProvider<CartCubit>(
           create: (_) => CartCubit(repository: repository)..load(),
+        ),
+      if (customerCouponsCubit != null)
+        BlocProvider<CustomerCouponsCubit>.value(value: customerCouponsCubit)
+      else
+        BlocProvider<CustomerCouponsCubit>(
+          create: (_) => CustomerCouponsCubit(repository: repository)..load(),
         ),
       if (_usesAccountCheckout && widget.addressCubit != null)
         BlocProvider<AddressCubit>.value(value: widget.addressCubit!)
